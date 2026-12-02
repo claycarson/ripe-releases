@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "version": "0.1.0",
+  "build": "20261202.1149",
+  "date": "2026-12-02T11:55:55-06:00",
+  "url": "https://github.com/claycarson/ripe-releases/releases/download/20261202.1149/Ripe-0.1.0-20261202.1149.dmg",
+  "length": 9061259,
+  "edSignature": "y3SzAljCqOwm/bjm7dhiYko8U1bO39d+rNIbdXqAWa00lIZtqO+BjD0jQPQiyMI8kj6Zhy6EVDZPgDcCO4SJAQ==",
+  "minimumSystemVersion": "27.0",
+  "commit": "8127d37",
+  "notes": [
+   "First test build for Mac."
+  ]
+ }
+]
