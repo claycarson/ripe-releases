@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripe for Mac</title>
+<meta name="description" content="Download Ripe for Mac test builds.">
+<meta name="robots" content="noindex">
+
+<!-- Tailwind compiles in the browser: one small page, no build step. Theme from design-kit. -->
+<script src="https://unpkg.com/@tailwindcss/browser@4.3.3"></script>
+
+<!-- Generated from theme/theme.css by tools/sync-no-build.sh. Edit the source. -->
+<!-- THEME:BEGIN -->
+<style type="text/tailwindcss">
+@import "tailwindcss";
+/* ---------------------------------------------------------------------------
+   design-kit theme — Tailwind v4 (CSS-first config)
+   Single source of truth for every web project. Import it, don't fork it.
+
+       @import "tailwindcss";
+       @import "../path/to/design-kit/theme/theme.css";
+
+   Tailwind's stock palette stays available (teal-500, slate-200, ...). This
+   file adds a SEMANTIC layer on top so components name their intent
+   (bg-surface, text-ink-muted, border-border) instead of a specific hue.
+   Change the hue here once and every project follows.
+   --------------------------------------------------------------------------- */
+
+/* --- Dark mode ------------------------------------------------------------
+   Three states: system default, forced light (.light), forced dark (.dark).
+   The semantic tokens below flip on their own, so you rarely need `dark:`
+   at all — reach for it only when a component needs a genuinely different
+   layout or treatment in dark, not just different colors.
+   ------------------------------------------------------------------------- */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) { @slot; }
+  }
+  &:where(.dark, .dark *) { @slot; }
+}
+
+/* --- Light values (the default) ------------------------------------------ */
+:root {
+  /* Surfaces, back to front */
+  --dk-surface-sunken:  oklch(0.932 0.007 286);
+  --dk-surface:         oklch(0.971 0.003 286);
+  --dk-surface-raised:  oklch(1.000 0.000 0);
+  --dk-overlay:         oklch(0 0 0 / 0.40);
+
+  /* Lines */
+  --dk-border:          oklch(0.865 0.007 286);
+  --dk-border-strong:   oklch(0.752 0.006 286);
+
+  /* Text, most to least prominent */
+  --dk-ink:             oklch(0.232 0.004 286);
+  --dk-ink-muted:       oklch(0.540 0.008 286);
+  --dk-ink-subtle:      oklch(0.581 0.008 286);
+
+  /* Accents. macOS blue leads (#0071E3, Apple's web button blue: white text
+     on it passes 4.5:1, which systemBlue #007AFF doesn't); the rest are for
+     categorical work. No red here — see PALETTE.md. */
+  --dk-accent:          oklch(0.563 0.193 256);
+  --dk-accent-hover:    oklch(0.513 0.182 257);
+  --dk-accent-subtle:   oklch(0.957 0.021 255);
+  --dk-accent-fg:       oklch(0.995 0.000 0);
+  /* Inline links: apple.com's darker link blue, since button blue on the gray
+     page is 4.3:1. */
+  --dk-link:            oklch(0.522 0.177 256);
+  /* Translucent bars (apple.com nav): pair with the `material` utility. */
+  --dk-material:        oklch(0.989 0.003 286 / 0.80);
+
+  --dk-purple:          oklch(0.550 0.160 300);
+  --dk-purple-subtle:   oklch(0.950 0.035 300);
+  --dk-pink:            oklch(0.630 0.170 350);
+  --dk-pink-subtle:     oklch(0.955 0.035 350);
+  --dk-orange:          oklch(0.640 0.150 52);
+  --dk-orange-subtle:   oklch(0.955 0.040 60);
+  --dk-yellow:          oklch(0.760 0.135 85);
+  --dk-yellow-subtle:   oklch(0.960 0.050 88);
+
+  /* Status. Success is teal, not green — it stays legible for the ~8% of men
+     with red/green deficiency — and not the blue accent, so "done" never
+     reads as "clickable". */
+  --dk-success:         oklch(0.580 0.100 195);
+  --dk-success-subtle:  oklch(0.945 0.030 195);
+  --dk-warning:         oklch(0.700 0.150 68);
+  --dk-warning-subtle:  var(--dk-orange-subtle);
+  --dk-info:            var(--dk-purple);
+  --dk-info-subtle:     var(--dk-purple-subtle);
+  --dk-danger:          oklch(0.560 0.190 25);
+  --dk-danger-subtle:   oklch(0.950 0.035 25);
+
+  --dk-ring:            var(--dk-accent);
+}
+
+/* --- Dark values --------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --dk-surface-sunken:  oklch(0.294 0.004 286);
+    --dk-surface:         oklch(0.000 0.000 0);
+    --dk-surface-raised:  oklch(0.227 0.004 286);
+    --dk-overlay:         oklch(0 0 0 / 0.60);
+
+    --dk-border:          oklch(0.341 0.003 286);
+    --dk-border-strong:   oklch(0.447 0.006 286);
+
+    --dk-ink:             oklch(0.971 0.003 286);
+    --dk-ink-muted:       oklch(0.711 0.007 286);
+    --dk-ink-subtle:      oklch(0.622 0.007 286);
+
+    /* #0A84FF, macOS dark-mode systemBlue; dark text on it (4.9:1), since
+       white only reaches 3.65:1. */
+    --dk-accent:          oklch(0.624 0.206 255);
+    --dk-accent-hover:    oklch(0.685 0.170 253);
+    --dk-accent-subtle:   oklch(0.292 0.073 255);
+    --dk-accent-fg:       oklch(0.170 0.020 250);
+    --dk-link:            oklch(0.669 0.181 252);
+    --dk-material:        oklch(0.201 0.000 0 / 0.80);
+    --dk-success:         oklch(0.760 0.110 190);
+    --dk-success-subtle:  oklch(0.300 0.050 195);
+
+    --dk-purple:          oklch(0.760 0.130 300);
+    --dk-purple-subtle:   oklch(0.300 0.060 300);
+    --dk-pink:            oklch(0.780 0.130 350);
+    --dk-pink-subtle:     oklch(0.310 0.065 350);
+    --dk-orange:          oklch(0.780 0.130 55);
+    --dk-orange-subtle:   oklch(0.305 0.055 55);
+    --dk-yellow:          oklch(0.850 0.130 88);
+    --dk-yellow-subtle:   oklch(0.320 0.055 88);
+
+    --dk-warning:         oklch(0.800 0.130 70);
+    --dk-warning-subtle:  var(--dk-orange-subtle);
+    --dk-danger:          oklch(0.720 0.160 25);
+    --dk-danger-subtle:   oklch(0.310 0.070 25);
+  }
+}
+
+/* Forced dark wins in both directions. */
+:root.dark {
+  --dk-surface-sunken:  oklch(0.294 0.004 286);
+  --dk-surface:         oklch(0.000 0.000 0);
+  --dk-surface-raised:  oklch(0.227 0.004 286);
+  --dk-overlay:         oklch(0 0 0 / 0.60);
+
+  --dk-border:          oklch(0.341 0.003 286);
+  --dk-border-strong:   oklch(0.447 0.006 286);
+
+  --dk-ink:             oklch(0.971 0.003 286);
+  --dk-ink-muted:       oklch(0.711 0.007 286);
+  --dk-ink-subtle:      oklch(0.622 0.007 286);
+
+  /* #0A84FF, macOS dark-mode systemBlue; dark text on it (4.9:1), since
+     white only reaches 3.65:1. */
+  --dk-accent:          oklch(0.624 0.206 255);
+  --dk-accent-hover:    oklch(0.685 0.170 253);
+  --dk-accent-subtle:   oklch(0.292 0.073 255);
+  --dk-accent-fg:       oklch(0.170 0.020 250);
+  --dk-link:            oklch(0.669 0.181 252);
+  --dk-material:        oklch(0.201 0.000 0 / 0.80);
+  --dk-success:         oklch(0.760 0.110 190);
+  --dk-success-subtle:  oklch(0.300 0.050 195);
+
+  --dk-purple:          oklch(0.760 0.130 300);
+  --dk-purple-subtle:   oklch(0.300 0.060 300);
+  --dk-pink:            oklch(0.780 0.130 350);
+  --dk-pink-subtle:     oklch(0.310 0.065 350);
+  --dk-orange:          oklch(0.780 0.130 55);
+  --dk-orange-subtle:   oklch(0.305 0.055 55);
+  --dk-yellow:          oklch(0.850 0.130 88);
+  --dk-yellow-subtle:   oklch(0.320 0.055 88);
+
+  --dk-warning:         oklch(0.800 0.130 70);
+  --dk-warning-subtle:  var(--dk-orange-subtle);
+  --dk-danger:          oklch(0.720 0.160 25);
+  --dk-danger-subtle:   oklch(0.310 0.070 25);
+}
+
+/* --- Expose the runtime values as Tailwind utilities ----------------------
+   `@theme inline` emits var() references rather than frozen values, which is
+   what lets bg-surface follow the light/dark flip above. Colors belong here.
+   ------------------------------------------------------------------------- */
+@theme inline {
+  --color-surface:         var(--dk-surface);
+  --color-surface-raised:  var(--dk-surface-raised);
+  --color-surface-sunken:  var(--dk-surface-sunken);
+  --color-overlay:         var(--dk-overlay);
+
+  --color-border:          var(--dk-border);
+  --color-border-strong:   var(--dk-border-strong);
+
+  --color-ink:             var(--dk-ink);
+  --color-ink-muted:       var(--dk-ink-muted);
+  --color-ink-subtle:      var(--dk-ink-subtle);
+
+  --color-accent:          var(--dk-accent);
+  --color-accent-hover:    var(--dk-accent-hover);
+  --color-accent-subtle:   var(--dk-accent-subtle);
+  --color-accent-fg:       var(--dk-accent-fg);
+  --color-link:            var(--dk-link);
+  --color-material:        var(--dk-material);
+
+  --color-brand-purple:        var(--dk-purple);
+  --color-brand-purple-subtle: var(--dk-purple-subtle);
+  --color-brand-pink:          var(--dk-pink);
+  --color-brand-pink-subtle:   var(--dk-pink-subtle);
+  --color-brand-orange:        var(--dk-orange);
+  --color-brand-orange-subtle: var(--dk-orange-subtle);
+  --color-brand-yellow:        var(--dk-yellow);
+  --color-brand-yellow-subtle: var(--dk-yellow-subtle);
+
+  --color-success:         var(--dk-success);
+  --color-success-subtle:  var(--dk-success-subtle);
+  --color-warning:         var(--dk-warning);
+  --color-warning-subtle:  var(--dk-warning-subtle);
+  --color-info:            var(--dk-info);
+  --color-info-subtle:     var(--dk-info-subtle);
+  --color-danger:          var(--dk-danger);
+  --color-danger-subtle:   var(--dk-danger-subtle);
+}
+
+/* --- Static design tokens ------------------------------------------------- */
+@theme {
+  /* System face for UI; Monaco for anything log-shaped or tabular-numeric. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Text",
+               "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: Monaco, ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+               "Cascadia Mono", monospace;
+
+  /* Apple shapes: generous cards (apple.com tiles), iOS-style fields, and
+     pill buttons (apple.com uses 980px). rounded-pill for buttons and chips,
+     rounded-control for inputs, selects and segmented controls. */
+  --radius-card: 1.125rem;
+  --radius-control: 0.75rem;
+  --radius-pill: 980px;
+
+  /* Shadows read as elevation, not as a drop shadow. Low alpha, neutral. */
+  --shadow-card:  0 1px 2px oklch(0 0 0 / 0.04),
+                  0 4px 12px oklch(0 0 0 / 0.08);
+  --shadow-pop:   0 2px 6px oklch(0 0 0 / 0.08),
+                  0 16px 40px oklch(0 0 0 / 0.16);
+
+  --ease-out-quick: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Apple's default curve (CAMediaTimingFunction default). */
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* --- Base layer ----------------------------------------------------------- */
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  html:where(.light) { color-scheme: light; }
+  html:where(.dark)  { color-scheme: dark; }
+
+  body {
+    background-color: var(--dk-surface);
+    color: var(--dk-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* One consistent focus treatment everywhere, keyboard-only. The outline
+     follows each element's own corner radius, like the macOS focus ring. */
+  :focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--dk-ring) 55%, transparent);
+    outline-offset: 1px;
+  }
+
+  a:where(:not([class])) { color: var(--dk-link); }
+
+  ::selection {
+    background-color: var(--dk-accent-subtle);
+    color: var(--dk-ink);
+  }
+
+  /* Tabular figures wherever numbers are compared down a column. */
+  :where(table, .tabular) { font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* --- Utilities ------------------------------------------------------------ */
+/* Translucent bar, like apple.com's nav and macOS toolbars:
+   <header class="material sticky top-0 border-b border-border"> */
+@utility material {
+  background-color: var(--dk-material);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+</style>
