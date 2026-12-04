@@ -63,7 +63,7 @@ def page(builds):
         latest = builds[0]
         mb = latest["length"] / 1_000_000
         hero = f"""
-    <section class="mt-10 rounded-2xl border border-border p-6">
+    <section class="mt-6 rounded-2xl border border-border p-6">
       <p class="text-sm text-ink-muted">Latest build · {when(latest).strftime('%B %-d, %Y')}</p>
       <h2 class="mt-1 text-2xl font-semibold tracking-tight">Ripe {latest['version']}
         <span class="text-ink-muted font-normal">({latest['build']})</span></h2>
@@ -88,26 +88,108 @@ def page(builds):
     return f"""{head}
 </head>
 <body class="min-h-dvh bg-surface text-ink">
-  <main class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-    <h1 class="text-3xl font-semibold tracking-tight">Ripe for Mac</h1>
-    <p class="mt-3 text-ink-muted">A Things-style app over Apple Reminders. These are test builds for friends:
-      they need macOS 27, and Ripe edits your real Reminders.</p>
+  <main class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <h1 class="text-3xl font-semibold tracking-tight">Ripe</h1>
+    <p class="mt-3 max-w-2xl text-ink-muted">A Things-style app over Apple Reminders. These are test builds for friends,
+      and Ripe edits your real Reminders.</p>
+
+    <div class="mt-10 grid gap-12 md:grid-cols-[3fr_2fr] md:gap-10">
+      <div class="min-w-0">
+        <h2 class="text-xl font-semibold tracking-tight">Ripe for Mac</h2>
+        <p class="mt-1 text-sm text-ink-muted">Needs macOS 27.</p>
 {hero}
 
-    <section class="mt-12">
-      <h3 class="text-sm font-semibold text-ink-muted">Installing</h3>
-      <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
-        <li>Open the DMG and drag Ripe to Applications.</li>
-        <li>Open Ripe and allow Reminders when it asks.</li>
-        <li>After that, Ripe updates itself: when a new build is out, the corner of the window says
-          <strong>Update</strong>. Click it to install.</li>
-      </ol>
-    </section>
+        <section class="mt-12">
+          <h3 class="text-sm font-semibold text-ink-muted">Installing</h3>
+          <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
+            <li>Open the DMG and drag Ripe to Applications.</li>
+            <li>Open Ripe and allow Reminders when it asks.</li>
+            <li>After that, Ripe updates itself: when a new build is out, the corner of the window says
+              <strong>Update</strong>. Click it to install.</li>
+          </ol>
+        </section>
 {older_section}
+      </div>
+
+      <div class="min-w-0">
+        <h2 class="text-xl font-semibold tracking-tight">Ripe for iPhone &amp; iPad</h2>
+        <p class="mt-1 text-sm text-ink-muted">Needs iOS 27. Builds come through TestFlight.</p>
+{ios_card()}
+      </div>
+    </div>
   </main>
+{ios_script()}
 </body>
 </html>
 """
+
+
+JOIN = "https://ripe.clay.lol"
+
+
+def ios_card():
+    field = ("mt-1 block w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-base "
+             "text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none")
+    button = ("mt-4 inline-block rounded-pill bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg "
+              "transition hover:bg-accent-hover disabled:opacity-50")
+    return f"""        <section class="mt-6 rounded-2xl border border-border p-6">
+          <form id="pw-step" novalidate>
+            <label for="pw" class="text-sm font-medium">Password</label>
+            <p class="text-sm text-ink-muted">Ask Clay for it.</p>
+            <input id="pw" type="password" autocomplete="off" required class="{field}">
+            <button class="{button}">Continue</button>
+          </form>
+          <form id="email-step" class="hidden" novalidate>
+            <label for="email" class="text-sm font-medium">Your email</label>
+            <p class="text-sm text-ink-muted">The one your Apple Account uses, so the TestFlight invite reaches your iPhone.</p>
+            <input id="email" type="email" autocomplete="email" required class="{field}">
+            <label for="name" class="mt-4 block text-sm font-medium">Your name <span class="font-normal text-ink-muted">(optional)</span></label>
+            <input id="name" type="text" autocomplete="name" class="{field}">
+            <button class="{button}">Ask to join</button>
+          </form>
+          <div id="done" class="hidden">
+            <p class="font-medium">You're on the list.</p>
+            <p class="mt-1 text-sm text-ink-muted">When Clay adds you, Apple emails a TestFlight invite.
+              Install <a class="text-accent hover:underline" href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>
+              on your iPhone, then open the invite there.</p>
+          </div>
+          <p id="err" class="mt-3 hidden text-sm text-danger" role="alert"></p>
+        </section>"""
+
+
+def ios_script():
+    return """<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let password = "";
+  const show = (step) => ["pw-step", "email-step", "done"].forEach(id => $(id).classList.toggle("hidden", id !== step));
+  const err = (msg) => { $("err").textContent = msg || ""; $("err").classList.toggle("hidden", !msg); };
+  async function post(path, body, form) {
+    const btn = form.querySelector("button");
+    btn.disabled = true; err("");
+    try {
+      const r = await fetch(\"""" + JOIN + """\" + path, {
+        method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) { err(data.error || "Something went wrong. Try again."); return false; }
+      return true;
+    } catch { err("Couldn't reach the server. Try again."); return false; }
+    finally { btn.disabled = false; }
+  }
+  $("pw-step").addEventListener("submit", async e => {
+    e.preventDefault();
+    const pw = $("pw").value.trim();
+    if (!pw) return err("Enter the password.");
+    if (await post("/check", {password: pw}, e.target)) { password = pw; show("email-step"); $("email").focus(); }
+  });
+  $("email-step").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("email").value.trim();
+    if (!/^\\S+@\\S+\\.\\S+$/.test(email)) return err("Enter your email address.");
+    if (await post("/join", {password, email, name: $("name").value}, e.target)) show("done");
+  });
+})();
+</script>"""
 
 
 def main():

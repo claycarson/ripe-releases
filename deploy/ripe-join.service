@@ -1,0 +1,21 @@
+# TestFlight requests for Ripe on iOS. Source: claycarson/ripe-releases deploy/.
+# nginx (ripe.clay.lol) proxies /check, /join and /feed/<token> here; requests land in
+# /var/lib/ripe-join/requests.jsonl. Secrets live in /etc/ripe-join.env, never the repo.
+[Unit]
+Description=Ripe TestFlight join requests
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/ripe-join/join.py --store /var/lib/ripe-join/requests.jsonl --port 8798
+EnvironmentFile=/etc/ripe-join.env
+DynamicUser=yes
+StateDirectory=ripe-join
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+MemoryMax=64M
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

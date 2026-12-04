@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ripe for Mac</title>
-<meta name="description" content="Download Ripe for Mac test builds.">
+<title>Ripe Test Builds</title>
+<meta name="description" content="Ripe test builds for Mac, iPhone and iPad.">
 <meta name="robots" content="noindex">
 
 <!-- Tailwind compiles in the browser: one small page, no build step. Theme from design-kit. -->
@@ -300,12 +300,17 @@
 
 </head>
 <body class="min-h-dvh bg-surface text-ink">
-  <main class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-    <h1 class="text-3xl font-semibold tracking-tight">Ripe for Mac</h1>
-    <p class="mt-3 text-ink-muted">A Things-style app over Apple Reminders. These are test builds for friends:
-      they need macOS 27, and Ripe edits your real Reminders.</p>
+  <main class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <h1 class="text-3xl font-semibold tracking-tight">Ripe</h1>
+    <p class="mt-3 max-w-2xl text-ink-muted">A Things-style app over Apple Reminders. These are test builds for friends,
+      and Ripe edits your real Reminders.</p>
 
-    <section class="mt-10 rounded-2xl border border-border p-6">
+    <div class="mt-10 grid gap-12 md:grid-cols-[3fr_2fr] md:gap-10">
+      <div class="min-w-0">
+        <h2 class="text-xl font-semibold tracking-tight">Ripe for Mac</h2>
+        <p class="mt-1 text-sm text-ink-muted">Needs macOS 27.</p>
+
+    <section class="mt-6 rounded-2xl border border-border p-6">
       <p class="text-sm text-ink-muted">Latest build · December 3, 2026</p>
       <h2 class="mt-1 text-2xl font-semibold tracking-tight">Ripe 0.1.0
         <span class="text-ink-muted font-normal">(20261203.2018)</span></h2>
@@ -315,15 +320,15 @@
       <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-muted"><li>Mac: fold a closing card frame by frame inside the List</li><li>SESSION-NOTES: one-row slot, stale frames, swipe test open</li><li>iPhone multi-drag: one-row gray slot under the stack; holds never hit a stale row frame</li><li>SESSION-NOTES: multi-drag stack + pick-order to-dos</li><li>iPhone multi-drag: Things&#x27; stack, selection-sized slot, pick-order drops for to-dos</li><li>Mac New To-Do: Return folds the card straight to the row&#x27;s selection box</li><li>Session notes: 2026-12-03 round</li><li>iPhone list drag: the second card is light gray and peeks 17pt, as in Things</li><li>+ New List: the name field opens at once, already in its spot</li><li>iPhone: shake to undo</li><li>iPhone select: picked rows show the blue with the dot</li><li>iPhone menus: no pointer off a control</li><li>Notes: conflict-copy build stop, swipe pill, keyboard centering</li><li>iPhone: the row being typed in settles mid-screen above the keyboard</li><li>iPhone swipe: Things&#x27; muted row pill; the list glyph stays inside its block</li></ul>
     </section>
 
-    <section class="mt-12">
-      <h3 class="text-sm font-semibold text-ink-muted">Installing</h3>
-      <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
-        <li>Open the DMG and drag Ripe to Applications.</li>
-        <li>Open Ripe and allow Reminders when it asks.</li>
-        <li>After that, Ripe updates itself: when a new build is out, the corner of the window says
-          <strong>Update</strong>. Click it to install.</li>
-      </ol>
-    </section>
+        <section class="mt-12">
+          <h3 class="text-sm font-semibold text-ink-muted">Installing</h3>
+          <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
+            <li>Open the DMG and drag Ripe to Applications.</li>
+            <li>Open Ripe and allow Reminders when it asks.</li>
+            <li>After that, Ripe updates itself: when a new build is out, the corner of the window says
+              <strong>Update</strong>. Click it to install.</li>
+          </ol>
+        </section>
 
     <section class="mt-12">
       <h3 class="text-sm font-semibold text-ink-muted">Earlier builds</h3>
@@ -334,6 +339,68 @@
         </li>
       </ul>
     </section>
+      </div>
+
+      <div class="min-w-0">
+        <h2 class="text-xl font-semibold tracking-tight">Ripe for iPhone &amp; iPad</h2>
+        <p class="mt-1 text-sm text-ink-muted">Needs iOS 27. Builds come through TestFlight.</p>
+        <section class="mt-6 rounded-2xl border border-border p-6">
+          <form id="pw-step" novalidate>
+            <label for="pw" class="text-sm font-medium">Password</label>
+            <p class="text-sm text-ink-muted">Ask Clay for it.</p>
+            <input id="pw" type="password" autocomplete="off" required class="mt-1 block w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none">
+            <button class="mt-4 inline-block rounded-pill bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition hover:bg-accent-hover disabled:opacity-50">Continue</button>
+          </form>
+          <form id="email-step" class="hidden" novalidate>
+            <label for="email" class="text-sm font-medium">Your email</label>
+            <p class="text-sm text-ink-muted">The one your Apple Account uses, so the TestFlight invite reaches your iPhone.</p>
+            <input id="email" type="email" autocomplete="email" required class="mt-1 block w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none">
+            <label for="name" class="mt-4 block text-sm font-medium">Your name <span class="font-normal text-ink-muted">(optional)</span></label>
+            <input id="name" type="text" autocomplete="name" class="mt-1 block w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none">
+            <button class="mt-4 inline-block rounded-pill bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition hover:bg-accent-hover disabled:opacity-50">Ask to join</button>
+          </form>
+          <div id="done" class="hidden">
+            <p class="font-medium">You're on the list.</p>
+            <p class="mt-1 text-sm text-ink-muted">When Clay adds you, Apple emails a TestFlight invite.
+              Install <a class="text-accent hover:underline" href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>
+              on your iPhone, then open the invite there.</p>
+          </div>
+          <p id="err" class="mt-3 hidden text-sm text-danger" role="alert"></p>
+        </section>
+      </div>
+    </div>
   </main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let password = "";
+  const show = (step) => ["pw-step", "email-step", "done"].forEach(id => $(id).classList.toggle("hidden", id !== step));
+  const err = (msg) => { $("err").textContent = msg || ""; $("err").classList.toggle("hidden", !msg); };
+  async function post(path, body, form) {
+    const btn = form.querySelector("button");
+    btn.disabled = true; err("");
+    try {
+      const r = await fetch("https://ripe.clay.lol" + path, {
+        method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) { err(data.error || "Something went wrong. Try again."); return false; }
+      return true;
+    } catch { err("Couldn't reach the server. Try again."); return false; }
+    finally { btn.disabled = false; }
+  }
+  $("pw-step").addEventListener("submit", async e => {
+    e.preventDefault();
+    const pw = $("pw").value.trim();
+    if (!pw) return err("Enter the password.");
+    if (await post("/check", {password: pw}, e.target)) { password = pw; show("email-step"); $("email").focus(); }
+  });
+  $("email-step").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("email").value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return err("Enter your email address.");
+    if (await post("/join", {password, email, name: $("name").value}, e.target)) show("done");
+  });
+})();
+</script>
 </body>
 </html>
