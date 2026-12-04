@@ -341,13 +341,30 @@
     </section>
       </div>
 
-      <div class="min-w-0">
+      <div class="order-first min-w-0 md:order-none">
         <h2 class="text-xl font-semibold tracking-tight">Ripe for iPhone &amp; iPad</h2>
-        <p class="mt-1 text-sm text-ink-muted">Needs iOS 27. Builds come through TestFlight.</p>
-        <section class="mt-6 rounded-2xl border border-border p-6">
+        <p class="mt-1 text-sm text-ink-muted">Needs iOS 27. Builds come through TestFlight, Apple's app for test builds.</p>
+        <ol class="mt-6 space-y-8">
+          <li class="flex gap-4">
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-sm font-semibold text-accent">1</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-medium">Get TestFlight</h3>
+              <p class="mt-1 text-sm text-ink-muted">On your iPhone or iPad, tap the button and install TestFlight. It&rsquo;s free, from Apple.</p>
+              <a href="https://apps.apple.com/app/testflight/id899247664" class="mt-3 inline-block" aria-label="Download TestFlight on the App Store">
+                <img src="badges/app-store-black.svg" alt="Download on the App Store" class="h-11 w-auto dark:hidden">
+                <img src="badges/app-store-white.svg" alt="Download on the App Store" class="hidden h-11 w-auto dark:block">
+              </a>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-sm font-semibold text-accent">2</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-medium">Ask to join</h3>
+              <p class="mt-1 text-sm text-ink-muted">Enter the password Clay gave you, then your email.</p>
+        <section class="mt-3 rounded-2xl border border-border p-5">
           <form id="pw-step" novalidate>
             <label for="pw" class="text-sm font-medium">Password</label>
-            <p class="text-sm text-ink-muted">Ask Clay for it.</p>
+            <p class="text-sm text-ink-muted">Don&rsquo;t have it? Ask Clay.</p>
             <input id="pw" type="password" autocomplete="off" required class="mt-1 block w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none">
             <button class="mt-4 inline-block rounded-pill bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition hover:bg-accent-hover disabled:opacity-50">Continue</button>
           </form>
@@ -361,12 +378,20 @@
           </form>
           <div id="done" class="hidden">
             <p class="font-medium">You're on the list.</p>
-            <p class="mt-1 text-sm text-ink-muted">When Clay adds you, Apple emails a TestFlight invite.
-              Install <a class="text-accent hover:underline" href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>
-              on your iPhone, then open the invite there.</p>
+            <p class="mt-1 text-sm text-ink-muted">Clay will add you soon. Watch for the email in step 3.</p>
           </div>
           <p id="err" class="mt-3 hidden text-sm text-danger" role="alert"></p>
         </section>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-sm font-semibold text-accent">3</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-medium">Open the invite</h3>
+              <p class="mt-1 text-sm text-ink-muted">When Clay adds you, Apple emails you an invite. Open it on your iPhone, tap <strong class="text-ink">View in TestFlight</strong>, then <strong class="text-ink">Install</strong>. New builds show up in TestFlight on their own.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </main>
