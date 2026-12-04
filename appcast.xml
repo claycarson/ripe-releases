@@ -4,6 +4,16 @@
     <title>Ripe for Mac</title>
     <link>https://claycarson.github.io/ripe-releases/appcast.xml</link>
     <item>
+      <title>Ripe 0.1.0 (20261203.2018)</title>
+      <pubDate>Thu, 03 Dec 2026 20:20:44 -0600</pubDate>
+      <sparkle:version>20261203.2018</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li>Mac: fold a closing card frame by frame inside the List</li><li>SESSION-NOTES: one-row slot, stale frames, swipe test open</li><li>iPhone multi-drag: one-row gray slot under the stack; holds never hit a stale row frame</li><li>SESSION-NOTES: multi-drag stack + pick-order to-dos</li><li>iPhone multi-drag: Things&#x27; stack, selection-sized slot, pick-order drops for to-dos</li><li>Mac New To-Do: Return folds the card straight to the row&#x27;s selection box</li><li>Session notes: 2026-12-03 round</li><li>iPhone list drag: the second card is light gray and peeks 17pt, as in Things</li><li>+ New List: the name field opens at once, already in its spot</li><li>iPhone: shake to undo</li><li>iPhone select: picked rows show the blue with the dot</li><li>iPhone menus: no pointer off a control</li><li>Notes: conflict-copy build stop, swipe pill, keyboard centering</li><li>iPhone: the row being typed in settles mid-screen above the keyboard</li><li>iPhone swipe: Things&#x27; muted row pill; the list glyph stays inside its block</li></ul>]]></description>
+      <enclosure url="https://github.com/claycarson/ripe-releases/releases/download/20261203.2018/Ripe-0.1.0-20261203.2018.dmg" length="9246697" type="application/octet-stream"
+                 sparkle:edSignature="V+/8rFhebeIiIv2K041vJuMv7R5YjShcdLEOTzBygW7nGyMd1nHAO4V6otIip4cw/RB9PtHPmHyj1G6lXbxDBQ=="/>
+    </item>
+    <item>
       <title>Ripe 0.1.0 (20261202.1149)</title>
       <pubDate>Wed, 02 Dec 2026 11:55:55 -0600</pubDate>
       <sparkle:version>20261202.1149</sparkle:version>

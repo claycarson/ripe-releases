@@ -1,6 +1,33 @@
 [
  {
   "version": "0.1.0",
+  "build": "20261203.2018",
+  "date": "2026-12-03T20:20:44-06:00",
+  "url": "https://github.com/claycarson/ripe-releases/releases/download/20261203.2018/Ripe-0.1.0-20261203.2018.dmg",
+  "length": 9246697,
+  "edSignature": "V+/8rFhebeIiIv2K041vJuMv7R5YjShcdLEOTzBygW7nGyMd1nHAO4V6otIip4cw/RB9PtHPmHyj1G6lXbxDBQ==",
+  "minimumSystemVersion": "27.0",
+  "commit": "e815918",
+  "notes": [
+   "Mac: fold a closing card frame by frame inside the List",
+   "SESSION-NOTES: one-row slot, stale frames, swipe test open",
+   "iPhone multi-drag: one-row gray slot under the stack; holds never hit a stale row frame",
+   "SESSION-NOTES: multi-drag stack + pick-order to-dos",
+   "iPhone multi-drag: Things' stack, selection-sized slot, pick-order drops for to-dos",
+   "Mac New To-Do: Return folds the card straight to the row's selection box",
+   "Session notes: 2026-12-03 round",
+   "iPhone list drag: the second card is light gray and peeks 17pt, as in Things",
+   "+ New List: the name field opens at once, already in its spot",
+   "iPhone: shake to undo",
+   "iPhone select: picked rows show the blue with the dot",
+   "iPhone menus: no pointer off a control",
+   "Notes: conflict-copy build stop, swipe pill, keyboard centering",
+   "iPhone: the row being typed in settles mid-screen above the keyboard",
+   "iPhone swipe: Things' muted row pill; the list glyph stays inside its block"
+  ]
+ },
+ {
+  "version": "0.1.0",
   "build": "20261202.1149",
   "date": "2026-12-02T11:55:55-06:00",
   "url": "https://github.com/claycarson/ripe-releases/releases/download/20261202.1149/Ripe-0.1.0-20261202.1149.dmg",
