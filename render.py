@@ -147,13 +147,19 @@ def ios_steps():
               </a>"""
     get = '              <p class="mt-1 text-sm text-ink-muted">On your iPhone or iPad, tap the button and install TestFlight. It&rsquo;s free, from Apple.</p>\n' + badge
     ask = '              <p class="mt-1 text-sm text-ink-muted">Enter the password Clay gave you, then your email.</p>\n' + ios_card()
-    invite = ('              <p class="mt-1 text-sm text-ink-muted">When Clay adds you, Apple emails you an invite. Open it on your '
-              'iPhone, tap <strong class="text-ink">View in TestFlight</strong>, then <strong class="text-ink">Install</strong>. '
+    team = ('              <p class="mt-1 text-sm text-ink-muted">When Clay adds you, an email arrives from '
+            '<strong class="text-ink">App Store Connect</strong> saying you&rsquo;re invited to join Clay&rsquo;s team. '
+            'Tap <strong class="text-ink">Accept invitation</strong> and sign in with your Apple Account. '
+            'It looks like developer stuff, but it&rsquo;s only how Apple lets Clay share test builds.</p>')
+    invite = ('              <p class="mt-1 text-sm text-ink-muted">A second email arrives from '
+              '<strong class="text-ink">TestFlight</strong>. Open it on your iPhone, tap '
+              '<strong class="text-ink">View in TestFlight</strong>, then <strong class="text-ink">Install</strong>. '
               'New builds show up in TestFlight on their own.</p>')
     return f"""        <ol class="mt-6 space-y-8">
 {step(1, "Get TestFlight", get)}
 {step(2, "Ask to join", ask)}
-{step(3, "Open the invite", invite)}
+{step(3, "Accept the team invite", team)}
+{step(4, "Install Ripe", invite)}
         </ol>"""
 
 
@@ -179,7 +185,7 @@ def ios_card():
           </form>
           <div id="done" class="hidden">
             <p class="font-medium">You're on the list.</p>
-            <p class="mt-1 text-sm text-ink-muted">Clay will add you soon. Watch for the email in step 3.</p>
+            <p class="mt-1 text-sm text-ink-muted">Clay will add you soon. Watch for the two emails in steps 3 and 4.</p>
           </div>
           <p id="err" class="mt-3 hidden text-sm text-danger" role="alert"></p>
         </section>"""
